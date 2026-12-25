@@ -32,16 +32,55 @@ public class CsvPutusanParser {
 
     public static Putusan parseLine(String line) {
         String[] cols = splitCsvLine(line);
-        if (cols.length < 6) {
-            throw new IllegalArgumentException("Format baris CSV tidak valid: " + line);
+
+        // Format lengkap 16 kolom (data/putusan_50.csv)
+        if (cols.length >= 11) {
+            String nomor = cols[1].trim();
+            int tahun = parseTahun(cols[3].trim());
+            String pengadilan = cols[2].trim();
+            String jenis = cols[5].trim();
+            double berat = parseDoubleSafe(cols[6].trim(), 0.0);
+            int pidana = parseIntSafe(cols[10].trim(), 0);
+            return new Putusan(nomor, tahun, pengadilan, jenis, berat, pidana);
         }
-        String nomor = cols[0].trim();
-        int tahun = Integer.parseInt(cols[1].trim());
-        String pengadilan = cols[2].trim();
-        String jenis = cols[3].trim();
-        double berat = Double.parseDouble(cols[4].trim());
-        int pidana = Integer.parseInt(cols[5].trim());
-        return new Putusan(nomor, tahun, pengadilan, jenis, berat, pidana);
+
+        // Format ringkas 6 kolom (untuk kompatibilitas unit test lama)
+        if (cols.length >= 6) {
+            String nomor = cols[0].trim();
+            int tahun = parseIntSafe(cols[1].trim(), 0);
+            String pengadilan = cols[2].trim();
+            String jenis = cols[3].trim();
+            double berat = parseDoubleSafe(cols[4].trim(), 0.0);
+            int pidana = parseIntSafe(cols[5].trim(), 0);
+            return new Putusan(nomor, tahun, pengadilan, jenis, berat, pidana);
+        }
+
+        throw new IllegalArgumentException("Format baris CSV tidak valid: " + line);
+    }
+
+    private static int parseTahun(String tanggal) {
+        if (tanggal.length() >= 4) {
+            return parseIntSafe(tanggal.substring(0, 4), 0);
+        }
+        return 0;
+    }
+
+    private static int parseIntSafe(String value, int defaultValue) {
+        if (value == null || value.isEmpty()) return defaultValue;
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
+    private static double parseDoubleSafe(String value, double defaultValue) {
+        if (value == null || value.isEmpty()) return defaultValue;
+        try {
+            return Double.parseDouble(value);
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
     }
 
     private static String[] splitCsvLine(String line) {
