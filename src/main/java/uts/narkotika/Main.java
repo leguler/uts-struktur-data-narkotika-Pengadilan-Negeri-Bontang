@@ -3,6 +3,7 @@ package uts.narkotika;
 import uts.narkotika.io.CsvPutusanParser;
 import uts.narkotika.model.Putusan;
 import uts.narkotika.service.PutusanService;
+import uts.narkotika.struktur.AVLTree;
 import uts.narkotika.struktur.ArrayStack;
 import uts.narkotika.struktur.SinglyLinkedList;
 
@@ -12,6 +13,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         SinglyLinkedList<Putusan> data = new SinglyLinkedList<>();
+        AVLTree<String> avlTree = new AVLTree<>();
         ArrayStack<String> auditLog = new ArrayStack<>();
         PutusanService service = new PutusanService();
 
@@ -28,6 +30,7 @@ public class Main {
             System.out.println("4. Urutkan Pidana Terlama (Descending)");
             System.out.println("5. Statistik Rata-Rata Pidana");
             System.out.println("6. Cek Riwayat Audit Terakhir (Stack)");
+            System.out.println("7. Cek Status AVL Tree (Data CSV)");
             System.out.println("0. Keluar");
             System.out.print("Pilih menu: ");
 
@@ -38,8 +41,12 @@ public class Main {
                         System.out.print("Masukkan path file CSV (contoh: data/putusan_50.csv): ");
                         String path = scanner.nextLine().trim();
                         data = CsvPutusanParser.parseFile(path);
+                        avlTree = new AVLTree<>();
+                        for (int i = 0; i < data.size(); i++) {
+                            avlTree.insert(data.get(i).toString());
+                        }
                         auditLog.push("IMPORT: " + path + " (" + data.size() + " baris)");
-                        System.out.println("Berhasil memuat " + data.size() + " putusan.");
+                        System.out.println("Berhasil memuat " + data.size() + " putusan ke List dan AVL Tree.");
                         break;
                     case "2":
                         for (int i = 0; i < data.size(); i++) {
@@ -73,6 +80,12 @@ public class Main {
                         } else {
                             System.out.println("Aktivitas terakhir: " + auditLog.peek());
                         }
+                        break;
+                    case "7":
+                        System.out.println("Jumlah data di AVL Tree: " + data.size());
+                        System.out.println("Tinggi AVL Tree: " + avlTree.getHeight());
+                        System.out.println("Seimbang (Balanced): " + (avlTree.isBalanced() ? "Ya" : "Tidak"));
+                        auditLog.push("CHECK_AVL_TREE");
                         break;
                     case "0":
                         System.out.println("Keluar dari program.");
