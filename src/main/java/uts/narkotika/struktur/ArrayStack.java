@@ -1,4 +1,4 @@
-﻿package uts.narkotika.struktur;
+package uts.narkotika.struktur;
 
 public class ArrayStack<T> {
     private Object[] elements;

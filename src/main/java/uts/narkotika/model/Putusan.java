@@ -1,4 +1,4 @@
-﻿package uts.narkotika.model;
+package uts.narkotika.model;
 
 public class Putusan {
     private final String nomorPutusan;

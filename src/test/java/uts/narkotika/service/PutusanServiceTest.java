@@ -1,4 +1,4 @@
-﻿package uts.narkotika.service;
+package uts.narkotika.service;
 
 import org.junit.jupiter.api.Test;
 import uts.narkotika.model.Putusan;

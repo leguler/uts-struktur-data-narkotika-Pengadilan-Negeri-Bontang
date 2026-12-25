@@ -1,4 +1,4 @@
-﻿package uts.narkotika.service;
+package uts.narkotika.service;
 
 import uts.narkotika.model.Putusan;
 import uts.narkotika.struktur.SinglyLinkedList;
