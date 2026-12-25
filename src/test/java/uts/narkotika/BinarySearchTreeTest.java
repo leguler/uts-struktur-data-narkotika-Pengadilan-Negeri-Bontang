@@ -1,3 +1,5 @@
+package uts.narkotika;
+
 import org.junit.jupiter.api.Test;
 import uts.narkotika.struktur.BinarySearchTree;
 
