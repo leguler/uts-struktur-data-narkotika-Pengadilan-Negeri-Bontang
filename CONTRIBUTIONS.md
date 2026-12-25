@@ -1,9 +1,16 @@
-# Kontribusi Anggota Kelompok (Kelompok Bontang)
+# Kontribusi Kelompok Bontang
 
-Berikut adalah rekam jejak kontribusi tugas:
-- **Anta-Rixa (Rafi Nasywa Pratama - 202510370110024)**:
-  - Pengembangan core struktur data (`SinglyLinkedList`, `ArrayStack`)
-  - Parser CSV dan layanan utama (`PutusanService`)
-- **Leguler (Dewangga - 202510370110031)**:
-  - Manajemen dataset PN Bontang (`data/putusan-50.csv` & `data-provenance.csv`)
-  - Integrasi fitur CLI dan dokumentasi (`README.md`, ADR)
+Proyek: Sistem Manajemen Putusan Narkotika (PN Bontang)
+
+## Anggota & Pembagian Tugas
+
+* **Dewangga / Leguler (`202510370110031`)**
+  * Implementasi struktur data `BinarySearchTree` (`insert`, `search`, `delete`, traversal, `validateInvariant`).
+  * Pembuatan unit test `BinarySearchTreeTest`.
+  * Perbaikan encoding UTF-8 BOM pada seluruh file `.java`.
+  * Review & merge Pull Request fitur.
+
+* **Rafi Nasywa Pratama / Anta-Rixa (`202510370110024`)**
+  * Implementasi struktur data `LinkedQueue` dan `Graph` (BFS/DFS).
+  * Pembuatan unit test `GraphTest`.
+  * Review Pull Request & pengembangan lanjutan.
