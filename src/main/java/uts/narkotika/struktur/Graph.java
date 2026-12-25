@@ -13,6 +13,28 @@ public class Graph {
         }
     }
 
+    public static class MstEdge {
+        public final String from;
+        public final String to;
+        public final int weight;
+
+        public MstEdge(String from, String to, int weight) {
+            this.from = from;
+            this.to = to;
+            this.weight = weight;
+        }
+    }
+
+    public static class MstResult {
+        public final MstEdge[] edges;
+        public final int totalWeight;
+
+        public MstResult(MstEdge[] edges, int totalWeight) {
+            this.edges = edges;
+            this.totalWeight = totalWeight;
+        }
+    }
+
     private final int maxVertices;
     private final String[] labels;
     private final EdgeNode[] adj;
@@ -137,6 +159,72 @@ public class Graph {
             }
             cur = cur.next;
         }
+    }
+
+    public MstResult primMst() {
+        if (vertexCount == 0) {
+            return new MstResult(new MstEdge[0], 0);
+        }
+        return primMst(labels[0]);
+    }
+
+    public MstResult primMst(String startLabel) {
+        int start = findVertexIndex(startLabel);
+        if (start == -1) {
+            throw new IllegalArgumentException("Start vertex tidak ditemukan: " + startLabel);
+        }
+
+        boolean[] inMst = new boolean[vertexCount];
+        int[] key = new int[vertexCount];
+        int[] parent = new int[vertexCount];
+
+        for (int i = 0; i < vertexCount; i++) {
+            key[i] = Integer.MAX_VALUE;
+            parent[i] = -1;
+        }
+        key[start] = 0;
+
+        for (int count = 0; count < vertexCount; count++) {
+            int u = -1;
+            int minKey = Integer.MAX_VALUE;
+            for (int v = 0; v < vertexCount; v++) {
+                if (!inMst[v] && key[v] < minKey) {
+                    minKey = key[v];
+                    u = v;
+                }
+            }
+            if (u == -1) {
+                break; // graph tidak terhubung seluruhnya
+            }
+
+            inMst[u] = true;
+            EdgeNode cur = adj[u];
+            while (cur != null) {
+                if (!inMst[cur.to] && cur.weight < key[cur.to]) {
+                    key[cur.to] = cur.weight;
+                    parent[cur.to] = u;
+                }
+                cur = cur.next;
+            }
+        }
+
+        MstEdge[] temp = new MstEdge[vertexCount];
+        int edgeCountMst = 0;
+        int totalWeight = 0;
+
+        for (int i = 0; i < vertexCount; i++) {
+            if (parent[i] != -1) {
+                temp[edgeCountMst++] = new MstEdge(labels[parent[i]], labels[i], key[i]);
+                totalWeight += key[i];
+            }
+        }
+
+        MstEdge[] resultEdges = new MstEdge[edgeCountMst];
+        for (int i = 0; i < edgeCountMst; i++) {
+            resultEdges[i] = temp[i];
+        }
+
+        return new MstResult(resultEdges, totalWeight);
     }
 
     public boolean validateInvariant() {
