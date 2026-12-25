@@ -25,7 +25,7 @@ Program ini tidak pakai struktur data bawaan Java (`java.util.List`, `Stack`, dl
 5. **Graph (BFS/DFS)**: Untuk memetakan dan menelusuri relasi antar data putusan.
 
 ## Cara Menjalankan Program
-Pastikan di komputermu sudah terinstal **Java JDK** dan **Maven**.
+Pastikan di komputer anda sudah terinstal **Java JDK** dan **Maven**.
 
 1. **Clone repository & buka terminal di folder proyek:**
    ```bash
