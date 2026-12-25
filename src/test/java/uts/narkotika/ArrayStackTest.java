@@ -1,4 +1,4 @@
-﻿package uts.narkotika;
+package uts.narkotika;
 
 import org.junit.jupiter.api.Test;
 import uts.narkotika.struktur.ArrayStack;

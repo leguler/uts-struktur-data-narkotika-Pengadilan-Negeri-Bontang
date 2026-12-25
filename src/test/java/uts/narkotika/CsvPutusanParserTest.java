@@ -1,6 +1,7 @@
-﻿package uts.narkotika.io;
+package uts.narkotika;
 
 import org.junit.jupiter.api.Test;
+import uts.narkotika.io.CsvPutusanParser;
 import uts.narkotika.model.Putusan;
 import static org.junit.jupiter.api.Assertions.*;
 

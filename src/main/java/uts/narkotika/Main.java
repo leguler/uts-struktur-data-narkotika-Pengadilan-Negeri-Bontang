@@ -5,6 +5,7 @@ import uts.narkotika.model.Putusan;
 import uts.narkotika.service.PutusanService;
 import uts.narkotika.struktur.ArrayStack;
 import uts.narkotika.struktur.SinglyLinkedList;
+
 import java.util.Scanner;
 
 public class Main {
